@@ -36,7 +36,7 @@ A public, four-language demonstration of the FACt.Smack outfit poll inside an in
 - [微信头像怎么选？两种构图，你更喜欢哪一种？](https://joonq-ducatist.github.io/facs-outfit-vote-embed/zh/profile/)
 - [¿Qué foto de perfil elegirías?](https://joonq-ducatist.github.io/facs-outfit-vote-embed/es/profile/)
 
-The profile-picture card compares two crops of one AI-generated example. Practice choices stay on the page. The same-language link opens FACt.Smack’s single-photo guest practice. You can embed any of the localized profile pages using an iframe.
+After choosing a crop, invite a friend to make their own choice using the share button. The shared link contains the same language and question, without revealing your selected answer. The profile-picture card compares two crops of one AI-generated example. Practice choices stay on the page. The same-language link opens FACt.Smack’s single-photo guest practice. You can embed any of the localized profile pages using an iframe.
 
 ```html
 <iframe title="Choose a profile picture" src="https://joonq-ducatist.github.io/facs-outfit-vote-embed/en/profile/" width="100%" height="780" style="border:0;max-width:640px" loading="lazy"></iframe>
