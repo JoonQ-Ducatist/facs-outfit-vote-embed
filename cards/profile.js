@@ -6,12 +6,14 @@ const shareStatus = document.getElementById('share-status');
 const shareMessage = document.getElementById('share-message');
 
 const comparison = document.getElementById('comparison');
+
 const params = new URLSearchParams(location.search);
 const pick = new URLSearchParams(location.hash.slice(1)).get('pick');
 const fromFriend = params.get('via') === 'friend' && ['A','B'].includes(pick);
 let selected;
 
 if (fromFriend) {
+  window.trackProfileStep?.('friend_opened');
   document.getElementById('friend-intro').hidden = false;
   const practice = document.querySelector('.cta');
   const target = new URL(practice.href);
@@ -20,6 +22,7 @@ if (fromFriend) {
   for (const link of document.querySelectorAll('nav a')) {
     const translated = new URL(link.href);
     translated.searchParams.set('via', 'friend');
+    if (params.has('qa')) translated.searchParams.set('qa', '1');
     translated.hash = 'pick=' + pick;
     link.href = translated.href;
   }
@@ -31,6 +34,7 @@ if (location.hash === '#preview') preview.open = true;
 choices.forEach((choice, index) => {
   choice.addEventListener('click', () => {
     choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+    window.trackProfileStep?.('selected');
     selected = index === 0 ? 'A' : 'B';
     result.textContent = choice.dataset.feedback;
     shareMessage.hidden = true;
@@ -50,7 +54,9 @@ share?.addEventListener('click', async () => {
   if (!canonical || !selected) return;
   const url = new URL(canonical.href);
   url.searchParams.set('via', 'friend');
+  if (params.has('qa')) url.searchParams.set('qa', '1');
   url.hash = 'pick=' + selected;
+  window.trackProfileStep?.('share_requested');
   const message = `${share.dataset.message}\n${url.href}`;
   shareStatus.textContent = '';
   shareMessage.hidden = true;
@@ -58,6 +64,7 @@ share?.addEventListener('click', async () => {
   if (typeof navigator.share === 'function') {
     try {
       await navigator.share({ title: share.dataset.title, text: share.dataset.message, url: url.href });
+      window.trackProfileStep?.('share_handoff');
       return;
     } catch (error) {
       if (error?.name === 'AbortError') return;
@@ -67,6 +74,7 @@ share?.addEventListener('click', async () => {
   if (navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(message);
+      window.trackProfileStep?.('share_handoff');
       shareStatus.textContent = share.dataset.copied;
       return;
     } catch { /* The selectable message also works with clipboard restrictions. */ }
