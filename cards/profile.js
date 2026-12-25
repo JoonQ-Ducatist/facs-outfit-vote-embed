@@ -5,19 +5,52 @@ const share = document.getElementById('share-challenge');
 const shareStatus = document.getElementById('share-status');
 const shareMessage = document.getElementById('share-message');
 
-choices.forEach(choice => {
+const comparison = document.getElementById('comparison');
+const params = new URLSearchParams(location.search);
+const pick = new URLSearchParams(location.hash.slice(1)).get('pick');
+const fromFriend = params.get('via') === 'friend' && ['A','B'].includes(pick);
+let selected;
+
+if (fromFriend) {
+  document.getElementById('friend-intro').hidden = false;
+  const practice = document.querySelector('.cta');
+  const target = new URL(practice.href);
+  target.searchParams.set('via', 'friend');
+  practice.href = target.href;
+  for (const link of document.querySelectorAll('nav a')) {
+    const translated = new URL(link.href);
+    translated.searchParams.set('via', 'friend');
+    translated.hash = 'pick=' + pick;
+    link.href = translated.href;
+  }
+}
+
+const preview = document.getElementById('preview');
+if (location.hash === '#preview') preview.open = true;
+
+choices.forEach((choice, index) => {
   choice.addEventListener('click', () => {
     choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+    selected = index === 0 ? 'A' : 'B';
     result.textContent = choice.dataset.feedback;
+    shareMessage.hidden = true;
+    shareStatus.textContent = '';
+    if (fromFriend) {
+      const labels = comparison.dataset;
+      const outcome = pick === selected ? labels.same : labels.different;
+      comparison.textContent = outcome + ' ' + labels.friend + ' ' + pick + ' · ' + labels.me + ' ' + selected;
+      comparison.hidden = false;
+    }
     if (challenge) challenge.hidden = false;
   });
 });
 
 share?.addEventListener('click', async () => {
   const canonical = document.querySelector('link[rel="canonical"]');
-  if (!canonical) return;
+  if (!canonical || !selected) return;
   const url = new URL(canonical.href);
   url.searchParams.set('via', 'friend');
+  url.hash = 'pick=' + selected;
   const message = `${share.dataset.message}\n${url.href}`;
   shareStatus.textContent = '';
   shareMessage.hidden = true;

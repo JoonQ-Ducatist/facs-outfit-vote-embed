@@ -12,9 +12,15 @@
 <link rel="alternate" hreflang="es" href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/es/profile/">
 <link rel="alternate" hreflang="x-default" href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/en/profile/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Which profile picture looks better?">
+<meta property="og:title" content="Which crop would you pick?">
 <meta property="og:description" content="Compare two crops of the same photo. Pick the framing you would use for a social or professional profile.">
 <meta property="og:url" content="https://joonq-ducatist.github.io/facs-outfit-vote-embed/en/profile/">
+<meta property="og:image" content="https://joonq-ducatist.github.io/facs-outfit-vote-embed/banners/profile-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Which crop would you pick? A / B">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://joonq-ducatist.github.io/facs-outfit-vote-embed/banners/profile-en.jpg">
 <link rel="stylesheet" href="../../cards/profile.css">
 <script defer src="../../cards/profile.js"></script>
 </head>
@@ -22,20 +28,28 @@
 <nav><a href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/ko/profile/" lang="ko">한국어</a> <a href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/en/profile/" lang="en" aria-current="page">English</a> <a href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/zh/profile/" lang="zh-Hans">简体中文</a> <a href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/es/profile/" lang="es">Español</a></nav>
 <h1>Which profile picture would you choose?</h1>
 <p>Compare two crops of the same photo. Pick the framing you would use for a social or professional profile.</p>
+<p id="friend-intro" hidden>Your friend picked a crop. Choose yours to compare.</p>
 <div class="choices">
 <button class="choice" type="button" aria-pressed="false" data-feedback="You chose A. A wider crop gives more context about your styling and surroundings."><span class="avatar"><img src="../../banners/professional-profile-portrait.jpg" alt="Fictional adult with face and upper body visible" width="600" height="800"></span><span>A · More context</span></button>
 <button class="choice" type="button" aria-pressed="false" data-feedback="You chose B. A closer crop makes it easier to recognise the face in a small chat avatar."><span class="avatar close"><img src="../../banners/professional-profile-portrait.jpg" alt="Closer framing of the same fictional adult" width="600" height="800"></span><span>B · Closer crop</span></button>
 </div>
 <p class="note">AI-generated fictional adult. This practice choice is not saved.</p>
 <p id="result" role="status" aria-live="polite"></p>
+<p id="comparison" aria-live="polite" hidden data-same="You picked the same crop!" data-different="You picked different crops." data-friend="Friend" data-me="You"></p>
 <section id="friend-challenge" class="friend-challenge" hidden>
 <p>Would your friends pick the same photo?</p>
 <button type="button" id="share-challenge" class="share-challenge" data-title="FACt.Smack photo choice" data-message="Which profile photo crop would you choose, A or B?" data-copied="The share message was copied." data-manual="Copy the message below to send to a friend.">Share with a friend</button>
+<p class="note">Your choice is included in the link.</p>
 <p id="share-status" class="note" role="status" aria-live="polite"></p>
 <textarea id="share-message" aria-label="Copy the message below to send to a friend." readonly rows="3" hidden></textarea>
 </section>
-<a class="cta" href="https://www.factsmack.com/?demo=profile&amp;locale=en&amp;utm_source=github&amp;utm_medium=interactive_card&amp;utm_campaign=profile_photo_choice_20261221&amp;utm_content=en" target="_blank" rel="noopener">Try a profile photo rating without signing in</a>
+<a class="cta" href="https://www.factsmack.com/?demo=profile&amp;locale=en&amp;utm_source=github&amp;utm_medium=interactive_card&amp;utm_campaign=profile_photo_choice_20261221&amp;utm_content=en" target="_blank" rel="noopener noreferrer">Try a profile photo rating</a>
 <h2>Choosing your own profile picture</h2>
 <p>Preview your photo as a small circle for Instagram, WhatsApp or a work profile. Check that your expression is clear, your face fits inside the crop and the background does not distract. A wider crop can work when your outfit or setting matters.</p>
 <p><a href="https://www.factsmack.com/guides/how-to-choose-a-profile-photo">Profile photo selection guide</a> · <a href="../">Interview outfit practice</a></p>
+<details id="preview" class="preview-tool">
+<summary>Preview your own photo</summary>
+<iframe title="Preview your own photo" src="https://www.factsmack.com/guides/profile-photo-circle-crop" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<p><a href="https://www.factsmack.com/guides/profile-photo-circle-crop">Preview your own photo ↗</a></p>
+</details>
 </main></body></html>

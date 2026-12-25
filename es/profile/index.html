@@ -12,9 +12,15 @@
 <link rel="alternate" hreflang="es" href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/es/profile/">
 <link rel="alternate" hreflang="x-default" href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/en/profile/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="¿Qué foto de perfil elegirías?">
+<meta property="og:title" content="¿Qué encuadre prefieres?">
 <meta property="og:description" content="Compara dos encuadres de la misma foto y elige el que usarías en una red social o un perfil profesional.">
 <meta property="og:url" content="https://joonq-ducatist.github.io/facs-outfit-vote-embed/es/profile/">
+<meta property="og:image" content="https://joonq-ducatist.github.io/facs-outfit-vote-embed/banners/profile-es.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¿Qué encuadre prefieres? A / B">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://joonq-ducatist.github.io/facs-outfit-vote-embed/banners/profile-es.jpg">
 <link rel="stylesheet" href="../../cards/profile.css">
 <script defer src="../../cards/profile.js"></script>
 </head>
@@ -22,20 +28,28 @@
 <nav><a href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/ko/profile/" lang="ko">한국어</a> <a href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/en/profile/" lang="en">English</a> <a href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/zh/profile/" lang="zh-Hans">简体中文</a> <a href="https://joonq-ducatist.github.io/facs-outfit-vote-embed/es/profile/" lang="es" aria-current="page">Español</a></nav>
 <h1>¿Con qué foto de perfil te quedas?</h1>
 <p>Compara dos encuadres de la misma foto y elige el que usarías en una red social o un perfil profesional.</p>
+<p id="friend-intro" hidden>Tu amistad ya eligió. Elige tu encuadre y compara las respuestas.</p>
 <div class="choices">
 <button class="choice" type="button" aria-pressed="false" data-feedback="Elegiste A. Un encuadre más amplio muestra mejor la ropa y el entorno."><span class="avatar"><img src="../../banners/professional-profile-portrait.jpg" alt="Persona adulta ficticia con el rostro y el torso visibles" width="600" height="800"></span><span>A · Más contexto</span></button>
 <button class="choice" type="button" aria-pressed="false" data-feedback="Elegiste B. Un encuadre cercano facilita reconocer el rostro en un avatar pequeño."><span class="avatar close"><img src="../../banners/professional-profile-portrait.jpg" alt="Encuadre más cercano de la misma persona adulta ficticia" width="600" height="800"></span><span>B · Más cerca</span></button>
 </div>
 <p class="note">Persona adulta ficticia generada con IA. Tu elección de prueba no se guarda.</p>
 <p id="result" role="status" aria-live="polite"></p>
+<p id="comparison" aria-live="polite" hidden data-same="¡Habéis elegido lo mismo!" data-different="Habéis elegido encuadres distintos." data-friend="Amistad" data-me="Tú"></p>
 <section id="friend-challenge" class="friend-challenge" hidden>
 <p>¿Tus amigos elegirían la misma foto?</p>
 <button type="button" id="share-challenge" class="share-challenge" data-title="FACt.Smack: elige una foto" data-message="¿Qué encuadre de foto de perfil elegirías, A o B?" data-copied="Mensaje para compartir copiado." data-manual="Copia el mensaje de abajo para enviárselo a un amigo.">Compartir con un amigo</button>
+<p class="note">El enlace incluye tu elección.</p>
 <p id="share-status" class="note" role="status" aria-live="polite"></p>
 <textarea id="share-message" aria-label="Copia el mensaje de abajo para enviárselo a un amigo." readonly rows="3" hidden></textarea>
 </section>
-<a class="cta" href="https://www.factsmack.com/es/?demo=profile&amp;utm_source=github&amp;utm_medium=interactive_card&amp;utm_campaign=profile_photo_choice_20261221&amp;utm_content=es" target="_blank" rel="noopener">Prueba a valorar una foto de perfil sin registrarte</a>
+<a class="cta" href="https://www.factsmack.com/es/?demo=profile&amp;utm_source=github&amp;utm_medium=interactive_card&amp;utm_campaign=profile_photo_choice_20261221&amp;utm_content=es" target="_blank" rel="noopener noreferrer">Valorar una foto de perfil</a>
 <h2>Cómo elegir tu propia foto de perfil</h2>
 <p>Mira la foto como un círculo pequeño, por ejemplo en WhatsApp, Instagram o tu perfil profesional. Comprueba que se vea bien tu expresión, que el rostro quede completo y que el fondo no distraiga. Un encuadre más amplio puede servir si quieres mostrar tu ropa o el entorno.</p>
 <p><a href="https://www.factsmack.com/es/guides/how-to-choose-a-profile-photo">Guía para elegir una foto de perfil</a> · <a href="../">Prueba de ropa para una entrevista</a></p>
+<details id="preview" class="preview-tool">
+<summary>Ver cómo se recorta tu foto</summary>
+<iframe title="Ver cómo se recorta tu foto" src="https://www.factsmack.com/es/guides/profile-photo-circle-crop" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<p><a href="https://www.factsmack.com/es/guides/profile-photo-circle-crop">Ver cómo se recorta tu foto ↗</a></p>
+</details>
 </main></body></html>

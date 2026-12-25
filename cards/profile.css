@@ -18,3 +18,7 @@ p{line-height:1.55;margin:8px 0}h2{font-size:1.1rem;margin:24px 0 4px}
 .friend-challenge p:first-child{font-weight:650}
 .share-challenge{font:inherit;display:block;width:100%;min-height:44px;border:1px solid #84214b;border-radius:12px;background:#fff;color:#84214b;font-weight:700;padding:10px;cursor:pointer}
 #share-message{font:inherit;width:100%;padding:8px;border:1px solid #d8cbd0;border-radius:8px;overflow-wrap:anywhere}
+#comparison { padding: 12px; background: #e7f4ef; color: #124f48; border-radius: 12px; font-weight: 650; }
+.preview-tool { margin: 20px 0; }
+.preview-tool summary { cursor: pointer; padding: 12px 0; color: #84214b; font-weight: 650; }
+.preview-tool iframe { display: block; border: 1px solid #d8cbd0; border-radius: 12px; width: 100%; height: 860px; }
