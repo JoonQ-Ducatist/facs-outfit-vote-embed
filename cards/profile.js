@@ -5,6 +5,7 @@ const share = document.getElementById('share-challenge');
 const shareStatus = document.getElementById('share-status');
 const shareMessage = document.getElementById('share-message');
 
+const practice = document.querySelector('.cta');
 const comparison = document.getElementById('comparison');
 
 const params = new URLSearchParams(location.search);
@@ -15,7 +16,6 @@ let selected;
 if (fromFriend) {
   window.trackProfileStep?.('friend_opened');
   document.getElementById('friend-intro').hidden = false;
-  const practice = document.querySelector('.cta');
   const target = new URL(practice.href);
   target.searchParams.set('via', 'friend');
   practice.href = target.href;
@@ -37,6 +37,10 @@ choices.forEach((choice, index) => {
     window.trackProfileStep?.('selected');
     selected = index === 0 ? 'A' : 'B';
     result.textContent = choice.dataset.feedback;
+    const destination = new URL(practice.href);
+    destination.searchParams.set('crop', index === 0 ? 'wide' : 'close');
+    practice.href = destination.href;
+    practice.textContent = choice.dataset.next;
     shareMessage.hidden = true;
     shareStatus.textContent = '';
     if (fromFriend) {

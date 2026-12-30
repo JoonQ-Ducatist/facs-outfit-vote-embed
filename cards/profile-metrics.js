@@ -32,7 +32,11 @@ function trackStep(step) {
 window.trackProfileStep = trackStep;
 const practiceLink = document.querySelector('.cta');
 const destination = new URL(practiceLink.href);
-if (source === channel) {
+if (source === 'freenosignup') {
+  destination.searchParams.set('utm_source', source);
+  destination.searchParams.set('utm_medium', 'directory');
+  destination.searchParams.set('utm_campaign', 'profile_tools_20261230');
+} else if (source === channel) {
   destination.searchParams.set('utm_source', channel);
   destination.searchParams.set('utm_campaign', 'profile_friend_20261225');
 }
